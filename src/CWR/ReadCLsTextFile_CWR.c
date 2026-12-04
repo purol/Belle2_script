@@ -94,8 +94,20 @@ TMultiGraph* ExpectedGraph(std::vector<double> mu_values, std::vector<double> Ex
 }
 
 void DrawPlots(TGraphErrors* GraphObservedCLs, TMultiGraph* GraphExpectedCLs, double conf = 0.9) {
-    //TCanvas* c = new TCanvas("c", "c", 700, 420);
     TCanvas* c = new TCanvas("c", "c", 696, 472);
+    // Match the existing upper-limit PNGs used in the thesis exactly.
+    // SetCanvasSize fixes the drawing area, excluding window decorations.
+    c->SetCanvasSize(696, 392);
+    c->SetLeftMargin(0.13);
+    c->SetRightMargin(0.10); // Leave room for the x-axis scientific multiplier.
+    c->SetTopMargin(0.06);
+    c->SetBottomMargin(0.22);
+    c->cd();
+
+    // Precision 3 uses pixel sizes: approximately 8.2 pt for axes and
+    // 7.5 pt for annotations at the thesis insertion width of 0.49 textwidth.
+    const double axis_text_size = 28.0;
+    const double annotation_text_size = 25.5;
 
     //GraphObservedCLs->SetMaximum(1.2);
 
@@ -123,13 +135,20 @@ void DrawPlots(TGraphErrors* GraphObservedCLs, TMultiGraph* GraphExpectedCLs, do
         gplot->GetXaxis()->SetTitle("B(B #rightarrow X_{s}#nu#bar{#nu})");
         gplot->GetYaxis()->SetTitle("CL_{s}");
 
-        gplot->GetXaxis()->SetTitleSize(0.055);
-        gplot->GetYaxis()->SetTitleSize(0.055);
-
-        gplot->GetXaxis()->SetLabelSize(0.055);
-        gplot->GetYaxis()->SetLabelSize(0.055);
-
-        gplot->GetYaxis()->SetTitleOffset(0.8);
+        gplot->GetXaxis()->SetTitleFont(43);
+        gplot->GetYaxis()->SetTitleFont(43);
+        gplot->GetXaxis()->SetLabelFont(43);
+        gplot->GetYaxis()->SetLabelFont(43);
+        gplot->GetXaxis()->SetTitleSize(axis_text_size);
+        gplot->GetYaxis()->SetTitleSize(axis_text_size);
+        gplot->GetXaxis()->SetLabelSize(axis_text_size);
+        gplot->GetYaxis()->SetLabelSize(axis_text_size);
+        gplot->GetXaxis()->SetLabelOffset(0.008);
+        gplot->GetYaxis()->SetLabelOffset(0.008);
+        gplot->GetXaxis()->SetTitleOffset(1.10);
+        gplot->GetYaxis()->SetTitleOffset(1.05);
+        gplot->GetXaxis()->CenterTitle();
+        gplot->GetYaxis()->CenterTitle();
 
         gplot->GetXaxis()->SetMaxDigits(2);
     }
@@ -138,10 +157,12 @@ void DrawPlots(TGraphErrors* GraphObservedCLs, TMultiGraph* GraphExpectedCLs, do
     GraphObservedCLs->Draw("PL");
 
     // draw legend
-    double y0 = 0.6;
-    double verticalSize = 0.3;
-    double y1 = y0 + verticalSize;
-    TLegend* l = new TLegend(0.5, y0, 0.9, y1);
+    // Four single-line entries inside the plot; keep text clear of the frame.
+    TLegend* l = new TLegend(0.43, 0.64, 0.90, 0.93);
+    l->SetTextFont(43);
+    l->SetTextSize(annotation_text_size);
+    l->SetMargin(0.12);
+    l->SetBorderSize(0);
     l->AddEntry(GraphObservedCLs, "", "PEL"); 
     //l->AddEntry(GraphObservedCLs, "", "PEL");
     // loop in reverse order (opposite to drawing one)
@@ -155,25 +176,43 @@ void DrawPlots(TGraphErrors* GraphObservedCLs, TMultiGraph* GraphExpectedCLs, do
     l->SetFillStyle(0); l->SetLineWidth(0);
     l->Draw();
 
-    // draw Belle II
-    TPaveText* pt_lumi = new TPaveText(0.5, 0.36, 0.8, 0.43, "NDC NB");
-    pt_lumi->SetTextSize(0.05); pt_lumi->SetFillStyle(0); pt_lumi->SetLineWidth(0); pt_lumi->SetTextAlign(11); pt_lumi->AddText("Belle II preliminary"); pt_lumi->Draw();
+    // Vertically separated annotation rows below the legend.
+    TPaveText* pt_lumi = new TPaveText(0.43, 0.42, 0.90, 0.50, "NDC NB");
+    pt_lumi->SetTextFont(63);
+    pt_lumi->SetTextSize(annotation_text_size);
+    pt_lumi->SetFillStyle(0);
+    pt_lumi->SetLineWidth(0);
+    pt_lumi->SetTextAlign(12);
+    pt_lumi->SetMargin(0);
+    pt_lumi->AddText("Belle II preliminary");
+    pt_lumi->Draw();
 
-    // draw luminosity
-    TPaveText* pt_MXs = new TPaveText(0.5, 0.4, 0.9, 0.6, "NDC NB");
-    pt_MXs->SetTextSize(0.05); pt_MXs->SetFillStyle(0); pt_MXs->SetLineWidth(0); pt_MXs->SetTextAlign(11); pt_MXs->AddText("#int L dt = 365.4 fb^{-1}"); pt_MXs->Draw();
+    TPaveText* pt_MXs = new TPaveText(0.43, 0.51, 0.90, 0.61, "NDC NB");
+    pt_MXs->SetTextFont(63);
+    pt_MXs->SetTextSize(annotation_text_size);
+    pt_MXs->SetFillStyle(0);
+    pt_MXs->SetLineWidth(0);
+    pt_MXs->SetTextAlign(12);
+    pt_MXs->SetMargin(0);
+    // Same integral-symbol scaling used in THStack_plot_Jpsi_vs_nominal.c.
+    pt_MXs->AddText("#scale[0.7]{#int} L dt = 365.4 fb^{-1}");
+    pt_MXs->Draw();
 
-    // draw MXs range
-    TPaveText* pt_range = new TPaveText(0.5, 0.28, 0.8, 0.35, "NDC NB");
-    pt_range->SetTextSize(0.05); pt_range->SetFillStyle(0); pt_range->SetLineWidth(0); pt_range->SetTextAlign(11); pt_range->AddText("0.0 < M_{Xs} < 0.6 GeV/c^{2}"); pt_range->Draw();
-
-    // set margin
-    gPad->SetTopMargin(0.05);
-    gPad->SetBottomMargin(0.15);
+    TPaveText* pt_range = new TPaveText(0.43, 0.33, 0.90, 0.41, "NDC NB");
+    pt_range->SetTextFont(63);
+    pt_range->SetTextSize(annotation_text_size);
+    pt_range->SetFillStyle(0);
+    pt_range->SetLineWidth(0);
+    pt_range->SetTextAlign(12);
+    pt_range->SetMargin(0);
+    pt_range->AddText("0.0 < M_{Xs} < 0.6 GeV/c^{2}");
+    pt_range->Draw();
 
     // redraw the axis
     if (gPad) gPad->RedrawAxis();
 
+    c->Modified();
+    c->Update();
     c->SaveAs("CLs.png");
 }
 
