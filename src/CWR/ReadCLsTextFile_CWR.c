@@ -101,7 +101,7 @@ void DrawPlots(TGraphErrors* GraphObservedCLs, TMultiGraph* GraphExpectedCLs, do
     c->SetLeftMargin(0.13);
     c->SetRightMargin(0.10); // Leave room for the x-axis scientific multiplier.
     c->SetTopMargin(0.06);
-    c->SetBottomMargin(0.22);
+    c->SetBottomMargin(0.18);
     c->cd();
 
     // Precision 3 uses pixel sizes: approximately 8.2 pt for axes and
@@ -146,9 +146,9 @@ void DrawPlots(TGraphErrors* GraphObservedCLs, TMultiGraph* GraphExpectedCLs, do
         gplot->GetXaxis()->SetLabelOffset(0.008);
         gplot->GetYaxis()->SetLabelOffset(0.008);
         gplot->GetXaxis()->SetTitleOffset(1.10);
-        gplot->GetYaxis()->SetTitleOffset(1.05);
-        gplot->GetXaxis()->CenterTitle();
-        gplot->GetYaxis()->CenterTitle();
+        gplot->GetYaxis()->SetTitleOffset(1.45);
+        gplot->GetXaxis()->CenterTitle(false);
+        gplot->GetYaxis()->CenterTitle(false);
 
         gplot->GetXaxis()->SetMaxDigits(2);
     }
