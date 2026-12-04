@@ -417,9 +417,9 @@ void ReadXsumbFiles_r_sp(){
     const char* Xsu_Lmb_dirname = "./Xsu_Lmb";
     const char* Xsu_dirname = "./Xsu";
 
-    TH1D* hist_Hmb = new TH1D("Q2_Hmb", ";q^{2} [GeV^{2}/c^{4}]; evt", Nentry, MIN_Q2, MAX_Q2);
-    TH1D* hist_Lmb = new TH1D("Q2_Lmb", ";q^{2} [GeV^{2}/c^{4}]; evt", Nentry, MIN_Q2, MAX_Q2);
-    TH1D* hist = new TH1D("Q2", ";q^{2} [GeV^{2}/c^{4}]; evt", Nentry, MIN_Q2, MAX_Q2);
+    TH1D* hist_Hmb = new TH1D("Q2_Hmb", ";q^{2} [GeV^{2}/c^{4}];Normalized density [(GeV^{2}/c^{4})^{-1}]", Nentry, MIN_Q2, MAX_Q2);
+    TH1D* hist_Lmb = new TH1D("Q2_Lmb", ";q^{2} [GeV^{2}/c^{4}];Normalized density [(GeV^{2}/c^{4})^{-1}]", Nentry, MIN_Q2, MAX_Q2);
+    TH1D* hist = new TH1D("Q2", ";q^{2} [GeV^{2}/c^{4}];Normalized density [(GeV^{2}/c^{4})^{-1}]", Nentry, MIN_Q2, MAX_Q2);
 
     LetsFillq2(Xsu_Hmb_dirname, hist_Hmb, Corrector_Fragmentation::SystType::Hmb);
     LetsFillq2(Xsu_Lmb_dirname, hist_Lmb, Corrector_Fragmentation::SystType::Lmb);
@@ -444,9 +444,41 @@ void ReadXsumbFiles_r_sp(){
     else real_ymax = ymax_Lmb;
     if (real_ymax < ymax) real_ymax = ymax;
 
-    TCanvas* c_temp = new TCanvas("c", "", 1200, 1200); c_temp->cd();
+    TCanvas* c_temp = new TCanvas("c", "", 1200, 1200);
+    // Match the existing thesis PNGs exactly. Constructor dimensions include
+    // window decorations; SetCanvasSize fixes the exported drawing area.
+    c_temp->SetCanvasSize(1196, 1172);
+    c_temp->SetLeftMargin(0.19);
+    c_temp->SetRightMargin(0.04);
+    c_temp->SetBottomMargin(0.15);
+    c_temp->SetTopMargin(0.06);
+    c_temp->cd();
+
+    // Precision 3 uses pixel sizes, independent of pad margins. These sizes
+    // target roughly 9-10 pt at the thesis insertion width (0.49 textwidth).
+    TH1D* plotted_hists[] = {hist_Hmb, hist_Lmb, hist};
+    for (TH1D* plotted_hist : plotted_hists) {
+        plotted_hist->GetXaxis()->SetLabelFont(43);
+        plotted_hist->GetYaxis()->SetLabelFont(43);
+        plotted_hist->GetXaxis()->SetTitleFont(43);
+        plotted_hist->GetYaxis()->SetTitleFont(43);
+        plotted_hist->GetXaxis()->SetLabelSize(50);
+        plotted_hist->GetYaxis()->SetLabelSize(50);
+        plotted_hist->GetXaxis()->SetTitleSize(54);
+        plotted_hist->GetYaxis()->SetTitleSize(54);
+        plotted_hist->GetXaxis()->SetLabelOffset(0.008);
+        plotted_hist->GetYaxis()->SetLabelOffset(0.008);
+        plotted_hist->GetXaxis()->SetTitleOffset(1.25);
+        plotted_hist->GetYaxis()->SetTitleOffset(1.55);
+        plotted_hist->GetXaxis()->CenterTitle();
+        plotted_hist->GetYaxis()->CenterTitle();
+    }
+
     hist_Hmb->SetMaximum(real_ymax * 1.1);
-    TLegend *legend = new TLegend(0.6, 0.7, 0.9, 0.9);
+    TLegend *legend = new TLegend(0.55, 0.73, 0.95, 0.93);
+    legend->SetTextFont(43);
+    legend->SetTextSize(52);
+    legend->SetMargin(0.14);
     legend->AddEntry(hist_Hmb,"m_{b} = 4.83 GeV/c^{2}","f");
     legend->AddEntry(hist_Lmb, "m_{b} = 4.53 GeV/c^{2}", "f");
     legend->AddEntry(hist, "m_{b} = 4.68 GeV/c^{2}", "f");
@@ -456,6 +488,8 @@ void ReadXsumbFiles_r_sp(){
     hist_Lmb->Draw("SAME Hist");
     hist->Draw("SAME Hist");
     legend->Draw("SAME");
+    c_temp->Modified();
+    c_temp->Update();
     c_temp->SaveAs("Xsu_mb.png");
 
     FILE* fp;
