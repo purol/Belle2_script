@@ -417,9 +417,9 @@ void ReadXsupfFiles_r_sp(){
     const char* Xsu_Lpf_dirname = "./Xsu_Lpf";
     const char* Xsu_dirname = "./Xsu";
 
-    TH1D* hist_Hpf = new TH1D("MXs_Hpf", ";M_{Xs} [GeV/c^{2}]; evt", Nentry, MIN_MXs, MAX_MXs);
-    TH1D* hist_Lpf = new TH1D("MXs_Lpf", ";M_{Xs} [GeV/c^{2}]; evt", Nentry, MIN_MXs, MAX_MXs);
-    TH1D* hist = new TH1D("MXs", ";M_{Xs} [GeV/c^{2}]; evt", Nentry, MIN_MXs, MAX_MXs);
+    TH1D* hist_Hpf = new TH1D("MXs_Hpf", ";M_{Xs} [GeV/c^{2}];Normalized density [(GeV/c^{2})^{-1}]", Nentry, MIN_MXs, MAX_MXs);
+    TH1D* hist_Lpf = new TH1D("MXs_Lpf", ";M_{Xs} [GeV/c^{2}];Normalized density [(GeV/c^{2})^{-1}]", Nentry, MIN_MXs, MAX_MXs);
+    TH1D* hist = new TH1D("MXs", ";M_{Xs} [GeV/c^{2}];Normalized density [(GeV/c^{2})^{-1}]", Nentry, MIN_MXs, MAX_MXs);
 
     LetsFillMXs(Xsu_Hpf_dirname, hist_Hpf, Corrector_Fragmentation::SystType::Hpf);
     LetsFillMXs(Xsu_Lpf_dirname, hist_Lpf, Corrector_Fragmentation::SystType::Lpf);
@@ -444,9 +444,41 @@ void ReadXsupfFiles_r_sp(){
     else real_ymax = ymax_Lpf;
     if (real_ymax < ymax) real_ymax = ymax;
 
-    TCanvas* c_temp = new TCanvas("c", "", 1200, 1200); c_temp->cd();
+    TCanvas* c_temp = new TCanvas("c", "", 1200, 1200);
+    // Match the existing thesis PNGs exactly. Constructor dimensions include
+    // window decorations; SetCanvasSize fixes the exported drawing area.
+    c_temp->SetCanvasSize(1196, 1172);
+    c_temp->SetLeftMargin(0.19);
+    c_temp->SetRightMargin(0.04);
+    c_temp->SetBottomMargin(0.15);
+    c_temp->SetTopMargin(0.06);
+    c_temp->cd();
+
+    // Precision 3 uses pixel sizes, independent of pad margins. These sizes
+    // target roughly 9-10 pt at the thesis insertion width (0.49 textwidth).
+    TH1D* plotted_hists[] = {hist_Hpf, hist_Lpf, hist};
+    for (TH1D* plotted_hist : plotted_hists) {
+        plotted_hist->GetXaxis()->SetLabelFont(43);
+        plotted_hist->GetYaxis()->SetLabelFont(43);
+        plotted_hist->GetXaxis()->SetTitleFont(43);
+        plotted_hist->GetYaxis()->SetTitleFont(43);
+        plotted_hist->GetXaxis()->SetLabelSize(50);
+        plotted_hist->GetYaxis()->SetLabelSize(50);
+        plotted_hist->GetXaxis()->SetTitleSize(54);
+        plotted_hist->GetYaxis()->SetTitleSize(54);
+        plotted_hist->GetXaxis()->SetLabelOffset(0.008);
+        plotted_hist->GetYaxis()->SetLabelOffset(0.008);
+        plotted_hist->GetXaxis()->SetTitleOffset(1.25);
+        plotted_hist->GetYaxis()->SetTitleOffset(1.55);
+        plotted_hist->GetXaxis()->CenterTitle();
+        plotted_hist->GetYaxis()->CenterTitle();
+    }
+
     hist_Hpf->SetMaximum(real_ymax * 1.1);
-    TLegend *legend = new TLegend(0.6, 0.7, 0.9, 0.9);
+    TLegend *legend = new TLegend(0.55, 0.73, 0.95, 0.93);
+    legend->SetTextFont(43);
+    legend->SetTextSize(52);
+    legend->SetMargin(0.14);
     legend->AddEntry(hist_Hpf,"p_{F} = 0.497 GeV/c","f");
     legend->AddEntry(hist_Lpf, "p_{F} = 0.422 GeV/c", "f");
     legend->AddEntry(hist, "p_{F} = 0.461 GeV/c", "f");
@@ -456,6 +488,8 @@ void ReadXsupfFiles_r_sp(){
     hist_Lpf->Draw("SAME Hist");
     hist->Draw("SAME Hist");
     legend->Draw("SAME");
+    c_temp->Modified();
+    c_temp->Update();
     c_temp->SaveAs("Xsu_pf.png");
 
     FILE* fp;

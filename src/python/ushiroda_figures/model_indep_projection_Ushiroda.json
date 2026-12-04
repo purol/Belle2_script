@@ -1,0 +1,20 @@
+{
+  "observed_luminosity_fb_inverse": 365,
+  "observed_xs_ul_90cl": 0.000327,
+  "expected_luminosity_ab_inverse": 50,
+  "expected_asimov_mu": 1.0,
+  "expected_xs_ul_90cl": 5.53e-05,
+  "xs_sm": 2.9e-05,
+  "xs_interference_coefficient": 0.09,
+  "eta_range": [
+    -0.5,
+    0.5
+  ],
+  "epsilon_boundary_eta0_observed": 3.3579550427254854,
+  "epsilon_boundary_eta0_expected": 1.3809042514686303,
+  "figure_width_cm": 9.552,
+  "latex_width_fraction": 0.6,
+  "legend_font_pt": 8.2,
+  "tick_font_pt": 8.2,
+  "axis_label_font_pt": 8.2
+}

@@ -1,0 +1,71 @@
+{
+  "original_code": "C:/Users/purol/OneDrive/Desktop/YU_lab/thesis_3.py",
+  "xs_ul_90cl": 0.000327,
+  "xs_sm": 2.9e-05,
+  "k_sm": 5.044e-06,
+  "kstar_sm": 9.19e-06,
+  "k_measurement": 2.3e-05,
+  "k_sigma": 7e-06,
+  "kstar_ul_90cl": 1.8e-05,
+  "Lambda_GeV": 1000.0,
+  "mb_GeV": 4.68,
+  "ms_GeV": 0.096,
+  "tau_Xs_ps": 1.519,
+  "tau_K_ps": 1.638,
+  "tau_Kstar_ps": 1.519,
+  "m_Bplus_GeV": 5.27934,
+  "m_Bzero_GeV": 5.27965,
+  "m_Kplus_GeV": 0.493677,
+  "m_Kstar_zero_GeV": 0.89555,
+  "hbar_GeV_s": 6.582119569e-25,
+  "f0_coefficients": [
+    0.55,
+    -1.89,
+    1.98,
+    -0.02
+  ],
+  "A0_coefficients": [
+    0.37,
+    -1.37,
+    0.13
+  ],
+  "A0_pole_mass_GeV": 5.366,
+  "integrated_coefficients": [
+    {
+      "mS_GeV": 0.5,
+      "A_Xs": 0.31889307782637993,
+      "B_Xs": -0.042422669487749406,
+      "I_K": 0.05406576493754697,
+      "I_Kstar": 0.030056612994660285
+    },
+    {
+      "mS_GeV": 0.8,
+      "A_Xs": 0.2162655985115851,
+      "B_Xs": -0.031859715850677844,
+      "I_K": 0.046187259609898466,
+      "I_Kstar": 0.023131505610165602
+    },
+    {
+      "mS_GeV": 1.1,
+      "A_Xs": 0.12423446811799782,
+      "B_Xs": -0.021182039611707934,
+      "I_K": 0.03667193547932268,
+      "I_Kstar": 0.015625279930773207
+    },
+    {
+      "mS_GeV": 1.4,
+      "A_Xs": 0.05650954821914664,
+      "B_Xs": -0.011875043191276032,
+      "I_K": 0.026237233366414432,
+      "I_Kstar": 0.008592870533551455
+    }
+  ],
+  "efficiency_corrections": false,
+  "theory_uncertainties_propagated": false,
+  "combined_fit": false,
+  "references": [
+    "https://doi.org/10.1140/epjc/s10052-017-5227-5",
+    "https://arxiv.org/abs/2311.14647",
+    "https://arxiv.org/abs/1702.03224"
+  ]
+}

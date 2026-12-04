@@ -1,0 +1,22 @@
+{
+  "original_code": "C:/Users/purol/OneDrive/Desktop/YU_lab/thesis_2.py",
+  "xs_ul_90cl": 0.000327,
+  "xs_sm": 2.9e-05,
+  "k_sm": 5.044e-06,
+  "kstar_sm": 9.19e-06,
+  "k_measurement": 2.3e-05,
+  "k_sigma": 7e-06,
+  "kstar_ul_90cl": 1.8e-05,
+  "cl_sm": -6.38,
+  "g_v_nu": 1.0,
+  "kappa_eta": 1.34,
+  "xs_interference_coefficient": 0.09,
+  "efficiency_corrections": false,
+  "theory_uncertainties_propagated": false,
+  "combined_fit": false,
+  "references": [
+    "https://arxiv.org/abs/2311.14647",
+    "https://arxiv.org/abs/1702.03224",
+    "https://arxiv.org/abs/1409.4557"
+  ]
+}
