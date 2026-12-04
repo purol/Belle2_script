@@ -177,7 +177,7 @@ void DrawPlots(TGraphErrors* GraphObservedCLs, TMultiGraph* GraphExpectedCLs, do
     l->Draw();
 
     // Vertically separated annotation rows below the legend.
-    TPaveText* pt_lumi = new TPaveText(0.43, 0.42, 0.90, 0.50, "NDC NB");
+    TPaveText* pt_lumi = new TPaveText(0.48, 0.42, 0.95, 0.50, "NDC NB");
     pt_lumi->SetTextFont(63);
     pt_lumi->SetTextSize(annotation_text_size);
     pt_lumi->SetFillStyle(0);
@@ -187,7 +187,7 @@ void DrawPlots(TGraphErrors* GraphObservedCLs, TMultiGraph* GraphExpectedCLs, do
     pt_lumi->AddText("Belle II preliminary");
     pt_lumi->Draw();
 
-    TPaveText* pt_MXs = new TPaveText(0.43, 0.51, 0.90, 0.61, "NDC NB");
+    TPaveText* pt_MXs = new TPaveText(0.48, 0.51, 0.95, 0.61, "NDC NB");
     pt_MXs->SetTextFont(63);
     pt_MXs->SetTextSize(annotation_text_size);
     pt_MXs->SetFillStyle(0);
@@ -198,7 +198,7 @@ void DrawPlots(TGraphErrors* GraphObservedCLs, TMultiGraph* GraphExpectedCLs, do
     pt_MXs->AddText("#scale[0.7]{#int} L dt = 365.4 fb^{-1}");
     pt_MXs->Draw();
 
-    TPaveText* pt_range = new TPaveText(0.43, 0.33, 0.90, 0.41, "NDC NB");
+    TPaveText* pt_range = new TPaveText(0.48, 0.33, 0.95, 0.41, "NDC NB");
     pt_range->SetTextFont(63);
     pt_range->SetTextSize(annotation_text_size);
     pt_range->SetFillStyle(0);
